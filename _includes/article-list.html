@@ -1,0 +1,23 @@
+{% assign articles = site.pages | where: "article_page", true | sort: "date" | reverse %}
+<div class="article-list">
+  {% assign visible_count = 0 %}
+  {% for article in articles %}
+    {% if include.category == nil or article.category == include.category %}
+      {% assign visible_count = visible_count | plus: 1 %}
+      <article class="article-card">
+        <div class="article-meta">
+          {% if article.category == 'monthly' %}月度复盘{% else %}专题研究{% endif %}
+          <span aria-hidden="true">·</span>
+          {% if article.date_precision == 'month' %}{{ article.date | date: "%Y年%m月" }}{% else %}{{ article.date | date: "%Y年%m月%d日" }}{% endif %}
+        </div>
+        <h2><a href="{{ article.url | relative_url }}">{{ article.title }}</a></h2>
+        {% if article.description %}<p>{{ article.description }}</p>{% endif %}
+        <a class="read-more" href="{{ article.url | relative_url }}">阅读全文 <span aria-hidden="true">→</span></a>
+      </article>
+    {% endif %}
+  {% endfor %}
+  {% if visible_count == 0 %}
+    <div class="empty-state">此栏目尚无文章，后续研究将持续更新。</div>
+  {% endif %}
+</div>
+

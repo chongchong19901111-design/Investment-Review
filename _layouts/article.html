@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="article shell-narrow">
+  <header class="article-header">
+    <a class="eyebrow" href="{% if page.category == 'monthly' %}{{ '/monthly/' | relative_url }}{% else %}{{ '/research/' | relative_url }}{% endif %}">
+      {% if page.category == 'monthly' %}月度复盘{% else %}专题研究{% endif %}
+    </a>
+    <div class="article-date">
+      {% if page.date_precision == 'month' %}{{ page.date | date: "%Y年%m月" }}{% else %}{{ page.date | date: "%Y年%m月%d日" }}{% endif %}
+    </div>
+  </header>
+  <div class="prose">{{ content }}</div>
+  <footer class="article-footer">
+    <div>
+      <strong>分享本文</strong>
+      <p>每篇文章均有固定链接，可直接复制分享。</p>
+    </div>
+    <button class="share-button" type="button" data-share-url="{{ page.canonical_url }}" data-share-title="{{ page.title | escape }}">复制链接</button>
+  </footer>
+</article>
+

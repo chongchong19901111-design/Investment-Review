@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}首页">
+      <span class="brand-mark" aria-hidden="true">IR</span>
+      <span>{{ site.title }}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav id="site-nav" class="site-nav" aria-label="主要导航">
+      <a href="{{ '/' | relative_url }}"{% if page.nav == 'home' %} class="active"{% endif %}>首页</a>
+      <a href="{{ '/monthly/' | relative_url }}"{% if page.nav == 'monthly' %} class="active"{% endif %}>月度复盘</a>
+      <a href="{{ '/research/' | relative_url }}"{% if page.nav == 'research' %} class="active"{% endif %}>专题研究</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.nav == 'about' %} class="active"{% endif %}>关于</a>
+    </nav>
+  </div>
+</header>
+

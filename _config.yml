@@ -1,0 +1,26 @@
+title: 投资研究与复盘
+description: 记录个人投资研究、市场观察与阶段复盘
+url: "https://chongchong19901111-design.github.io"
+baseurl: "/Investment-Review"
+lang: zh-CN
+timezone: Asia/Shanghai
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+permalink: pretty
+exclude:
+  - articles
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
